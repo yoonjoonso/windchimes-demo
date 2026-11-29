@@ -11,7 +11,7 @@ constexpr GLfloat planeVertices[] = {
     -1.0f, 0.0f,-1.0f,   1.0f, 0.0f, 1.0f,  -1.0f, 0.0f, 1.0f,
 };
 
-constexpr  GLfloat cubeVertices[] = {
+constexpr GLfloat cubeVertices[] = {
     -1.0f,-1.0f,-1.0f,  -1.0f,-1.0f, 1.0f,  -1.0f, 1.0f, 1.0f,
      1.0f, 1.0f,-1.0f,  -1.0f,-1.0f,-1.0f,  -1.0f, 1.0f,-1.0f,
      1.0f,-1.0f, 1.0f,  -1.0f,-1.0f,-1.0f,   1.0f,-1.0f,-1.0f,

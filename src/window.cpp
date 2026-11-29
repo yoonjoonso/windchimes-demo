@@ -40,10 +40,6 @@ Window::~Window()
 bool Window::isOpen() const
 {
     glfwPollEvents();
-    if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
-    {
-        glfwSetWindowShouldClose(window, GLFW_TRUE);
-    }
     return !glfwWindowShouldClose(window);
 }
 

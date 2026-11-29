@@ -10,7 +10,6 @@ public:
     ~Window();
 
     bool isOpen() const;
-    void clear() const;
     void swap() const;
     GLFWwindow* get() const { return window; }
 

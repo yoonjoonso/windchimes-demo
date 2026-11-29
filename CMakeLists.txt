@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.24)
 project(windchimes-demo)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-add_executable(windchimes-demo src/main.cpp src/shader.cpp src/mesh.cpp)
+add_executable(windchimes-demo src/main.cpp src/shader.cpp src/mesh.cpp src/window.cpp src/controls.cpp)
 
 include(FetchContent)
 FetchContent_Declare(glfw GIT_REPOSITORY https://github.com/glfw/glfw.git GIT_TAG 3.4)
