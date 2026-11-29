@@ -5,11 +5,12 @@
 #include <GLFW/glfw3.h>
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
-#include "shader.hpp"
-#include "shapes.hpp"
-#include "mesh.hpp"
-#include "window.hpp"
-#include "controls.hpp"
+#include "engine/shader.hpp"
+#include "engine/shapes.hpp"
+#include "engine/mesh.hpp"
+#include "engine/window.hpp"
+#include "engine/controls.hpp"
+#include "chimes/rod.hpp"
 
 using namespace std;
 using namespace glm;
@@ -28,9 +29,9 @@ int main()
         GLuint MatrixID = glGetUniformLocation(programID, "MVP");
         GLuint ColorID = glGetUniformLocation(programID, "objectColor");
 
-        Mesh triangle(triangleVertices, sizeof(triangleVertices), glm::vec3(1.0f, 0.0f, 0.0f));
-        Mesh plane(planeVertices, sizeof(planeVertices), glm::vec3(0.2f, 0.6f, 0.1f));
-        Mesh cube(cubeVertices, sizeof(cubeVertices), glm::vec3(0.2f, 0.2f, 0.8f));
+        Mesh plane(planeVertices, sizeof(planeVertices));
+        Mesh tube(tubeVertices, sizeof(tubeVertices));
+        Rod rod(tube, vec3(0.5f, 0.5f, 0.5f), vec3(0, 2, 0), 3.0f, 1.0f);
 
 
         while (window.isOpen())
@@ -43,9 +44,10 @@ int main()
 
             glUseProgram(programID);
 
-            triangle.draw(Projection * View * translate(mat4(1.0f), vec3(-3, 0, 0)), MatrixID, ColorID);
-            plane.draw(Projection * View * translate(mat4(1.0f), vec3(0, -1, 0)) * scale(mat4(1.0f), vec3(10, 10, 10)), MatrixID, ColorID);
-            cube.draw(Projection * View * translate(mat4(1.0f), vec3(3, 0.1f, 0)), MatrixID, ColorID);
+            plane.draw(Projection * View * 
+                translate(mat4(1.0f), vec3(0, -2, 0)) * scale(mat4(1.0f), vec3(10.0f)),
+                vec3(0.2f, 0.6f, 0.1f), MatrixID, ColorID);
+            rod.draw(Projection * View, MatrixID, ColorID);
 
             window.swap();
         }

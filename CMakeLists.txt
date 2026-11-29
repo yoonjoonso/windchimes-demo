@@ -2,7 +2,9 @@ cmake_minimum_required(VERSION 3.24)
 project(windchimes-demo)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-add_executable(windchimes-demo src/main.cpp src/shader.cpp src/mesh.cpp src/window.cpp src/controls.cpp)
+add_executable(windchimes-demo src/main.cpp src/engine/shader.cpp 
+    src/engine/mesh.cpp src/engine/window.cpp src/engine/controls.cpp
+    src/chimes/chimeObject.cpp src/chimes/rod.cpp src/chimes/holder.cpp)
 
 include(FetchContent)
 FetchContent_Declare(glfw GIT_REPOSITORY https://github.com/glfw/glfw.git GIT_TAG 3.4)
@@ -10,5 +12,6 @@ FetchContent_Declare(glm GIT_REPOSITORY https://github.com/g-truc/glm.git GIT_TA
 FetchContent_MakeAvailable(glfw glm)
 add_library(glad external/glad/src/glad.c)
 target_include_directories(glad PUBLIC external/glad/include)
+target_include_directories(windchimes-demo PRIVATE src)
 target_link_libraries(windchimes-demo PRIVATE glfw glad glm)
 target_compile_definitions(windchimes-demo PRIVATE SHADER_DIR="${CMAKE_SOURCE_DIR}/shaders/")

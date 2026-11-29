@@ -1,6 +1,6 @@
 #include "mesh.hpp"
 
-Mesh::Mesh(const GLfloat* data, GLsizeiptr size, glm::vec3 color) : color(color)
+Mesh::Mesh(const GLfloat* data, GLsizeiptr size)
 {
     //Each vertices made of 3 floats
     vertexCount = static_cast<GLsizei>(size / (3 * sizeof(GLfloat)));
@@ -22,7 +22,7 @@ Mesh::~Mesh()
     glDeleteVertexArrays(1, &vao);
 }
 
-void Mesh::draw(const glm::mat4& mvp, GLuint matrixID, GLuint colorID) const
+void Mesh::draw(const glm::mat4& mvp, glm::vec3 color, GLuint matrixID, GLuint colorID) const
 {
     glUniformMatrix4fv(matrixID, 1, GL_FALSE, &mvp[0][0]);
     glUniform3f(colorID, color.r, color.g, color.b);
