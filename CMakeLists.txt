@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.24)
+project(windchimes-demo)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+add_executable(windchimes-demo src/main.cpp src/shader.cpp)
+
+include(FetchContent)
+FetchContent_Declare(glfw GIT_REPOSITORY https://github.com/glfw/glfw.git GIT_TAG 3.4)
+FetchContent_MakeAvailable(glfw)
+add_library(glad external/glad/src/glad.c)
+target_include_directories(glad PUBLIC external/glad/include)
+target_link_libraries(windchimes-demo PRIVATE glfw glad)
+target_compile_definitions(windchimes-demo PRIVATE SHADER_DIR="${CMAKE_SOURCE_DIR}/shaders/")
