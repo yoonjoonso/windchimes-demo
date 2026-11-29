@@ -1,6 +1,7 @@
 //Following mostly guide from https://www.opengl-tutorial.org
 
 #include <iostream>
+#include <vector>
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include <glm/glm.hpp>
@@ -11,6 +12,8 @@
 #include "engine/window.hpp"
 #include "engine/controls.hpp"
 #include "chimes/rod.hpp"
+#include "chimes/holder.hpp"
+#include "chimes/wire.hpp"
 
 using namespace std;
 using namespace glm;
@@ -23,15 +26,35 @@ int main()
         Window window(1280, 720, "Wind Chimes Demo");
         Controls controls(window.get());
 
-        GLuint programID = LoadShaders(SHADER_DIR "SimpleVertexShader.vertexshader",
-                                    SHADER_DIR "SimpleFragmentShader.fragmentshader");
+        GLuint programID = LoadShaders(SHADER_DIR "StandardShading.vertexshader",
+                                    SHADER_DIR "StandardShading.fragmentshader");
 
         GLuint MatrixID = glGetUniformLocation(programID, "MVP");
+        GLuint ModelMatrixID = glGetUniformLocation(programID, "M");
+        GLuint ViewMatrixID  = glGetUniformLocation(programID, "V");
         GLuint ColorID = glGetUniformLocation(programID, "objectColor");
+        GLuint LightID       = glGetUniformLocation(programID, "LightPosition_worldspace");
 
-        Mesh plane(planeVertices, sizeof(planeVertices));
-        Mesh tube(tubeVertices, sizeof(tubeVertices));
-        Rod rod(tube, vec3(0.5f, 0.5f, 0.5f), vec3(0, 2, 0), 3.0f, 1.0f);
+        ShaderIDs ids{ MatrixID, ModelMatrixID, ColorID };
+
+        Mesh plane(planeVertices, planeNormals, sizeof(planeVertices), ids);
+        Mesh tube(tubeVertices, tubeNormals, sizeof(tubeVertices), ids);
+        Mesh disk(diskVertices, diskNormals, sizeof(diskVertices), ids);
+        
+        Holder holder(tube, disk, vec3(0.6f), vec3(0, 3, 0), 0.1f, 1.0f);
+        vector<Wire> wires;
+        vector<Rod> rods;
+        float rodLengths[5] = { 2.0f, 2.5f, 3.0f, 3.5f, 4.0f };
+
+        for (int i = 0; i < 5; i++)
+        {
+            float angle = radians(72.0f * i);
+            vec3 corner = 0.7f * vec3(cos(angle), 0, sin(angle));
+            vec3 wireTop = vec3(0, 2.9f, 0) + corner;
+
+            wires.emplace_back(tube, vec3(0.0f), wireTop, 0.8f, 0.02f);
+            rods.emplace_back(tube, vec3(0.6f), wireTop - vec3(0, 0.8f, 0), rodLengths[i], 0.15f);
+        }
 
 
         while (window.isOpen())
@@ -44,10 +67,23 @@ int main()
 
             glUseProgram(programID);
 
-            plane.draw(Projection * View * 
-                translate(mat4(1.0f), vec3(0, -2, 0)) * scale(mat4(1.0f), vec3(10.0f)),
-                vec3(0.2f, 0.6f, 0.1f), MatrixID, ColorID);
-            rod.draw(Projection * View, MatrixID, ColorID);
+            glUniformMatrix4fv(ViewMatrixID, 1, GL_FALSE, &View[0][0]);
+
+            vec3 lightPos = vec3(10, 6, 10);
+            glUniform3f(LightID, lightPos.x, lightPos.y, lightPos.z);
+
+            mat4 planeModel = translate(mat4(1.0f), vec3(0, -2, 0)) * scale(mat4(1.0f),vec3(10.0f));
+
+            plane.draw(Projection * View * planeModel, planeModel, vec3(0.2f, 0.6f, 0.1f));
+            holder.draw(Projection * View);
+            for (const Wire& w : wires)
+            {
+                w.draw(Projection * View);
+            }
+            for (const Rod& r : rods)
+            {
+                r.draw(Projection * View);
+            }
 
             window.swap();
         }

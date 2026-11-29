@@ -9,7 +9,7 @@ public:
         : mesh(mesh), color(color), position(position), length(length), radius(radius) {}
     virtual ~ChimeObject() = default;
 
-    virtual void draw(const glm::mat4& viewProjection, GLuint matrixID, GLuint colorID) const;
+    virtual void draw(const glm::mat4& viewProjection) const;
 
 protected:
     const Mesh& mesh;
