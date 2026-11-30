@@ -9,6 +9,7 @@
 
 constexpr int SOUND_COUNT = 5;
 
+// Chime object that contains hanging physics with wire segments and the rod at the end
 class Chime : public Hangable
 {
 public:

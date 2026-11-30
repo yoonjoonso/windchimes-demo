@@ -1,6 +1,9 @@
 # Wind Chime Physics Demo
 A C++ physics demo of wind chimes.
 
+## Download
+[Download the latest release](https://github.com/yoonjoonso/windchimes-demo/releases/latest) : unzip and run `windchimes-demo.exe`.
+
 ## Controls
 - WASD: rotate around the wind chime
 - Mouse move and click: blow wind

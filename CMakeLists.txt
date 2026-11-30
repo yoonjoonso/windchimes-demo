@@ -20,6 +20,10 @@ target_include_directories(miniaudio PUBLIC external/miniaudio)
 
 target_include_directories(windchimes-demo PRIVATE src)
 target_link_libraries(windchimes-demo PRIVATE glfw glad glm miniaudio)
-target_compile_definitions(windchimes-demo PRIVATE 
-    SHADER_DIR="${CMAKE_SOURCE_DIR}/shaders/"
-    AUDIO_DIR="${CMAKE_SOURCE_DIR}/audio/")
+target_compile_definitions(windchimes-demo PRIVATE
+    SHADER_DIR="shaders/"
+    AUDIO_DIR="audio/")
+
+add_custom_command(TARGET windchimes-demo POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_SOURCE_DIR}/shaders $<TARGET_FILE_DIR:windchimes-demo>/shaders
+    COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_SOURCE_DIR}/audio $<TARGET_FILE_DIR:windchimes-demo>/audio)
