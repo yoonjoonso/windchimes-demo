@@ -1,4 +1,5 @@
 # Wind Chime Physics Demo
+![Wind chimes demo](screenshot.png)
 A C++ physics demo of wind chimes.
 
 ## Download
