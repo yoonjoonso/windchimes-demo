@@ -18,10 +18,14 @@ cmake --build build
 - [GLFW](https://www.glfw.org)
 - [glad](https://glad.dav1d.de)
 - [GLM](https://github.com/g-truc/glm)
+- [Rope Simulator in C++ (Medium)](https://medium.com/@szewczyk.franciszek02/rope-simulator-in-c-a595a3ef956c)
+- [Wicked Engine: Capsule Collision Detection](https://wickedengine.net/category/devblog/2020/04/26/capsule-collision-detection/index.html)
 
 ## Acknowledgements
 Claude (Anthropic) was used as a study aid for planning, explanations, and code review.
-The code is my own, apart from a few small edits made with Claude's help.
+It also generated the vertex and normal data for shapes.
+The rest of the code is my own, apart from a few small edits made with Claude's help.
 
 ## Future Improvements
 - Physics for the holder disk, hanging from its own rope
+- Unit tests (perhaps Google Test)

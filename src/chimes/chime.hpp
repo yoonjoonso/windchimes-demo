@@ -1,6 +1,5 @@
 #pragma once
 #include <vector>
-#include <glm/glm.hpp>
 #include "engine/mesh.hpp"
 #include "wire.hpp"
 #include "rod.hpp"
@@ -14,6 +13,10 @@ public:
 
     void hangStep(Wind wind) override;
     void draw(const glm::mat4& viewProjection) const;
+
+    Rod& getRod() { return rod; }
+    void push(glm::vec3 offset);
+
 
 private:
     std::vector<Wire> wires;

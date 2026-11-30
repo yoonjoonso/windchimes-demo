@@ -40,3 +40,11 @@ void Chime::draw(const glm::mat4& viewProjection) const
     }
     rod.draw(viewProjection);
 }
+
+void Chime::push(glm::vec3 offset)
+{
+    // The last 2 points of the body are the top and bottom of the rod
+    size_t last = wires.size();
+    hangingBody.movePoint(last, offset);
+    hangingBody.movePoint(last + 1, offset);
+}

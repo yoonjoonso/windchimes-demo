@@ -4,7 +4,8 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_executable(windchimes-demo src/main.cpp src/engine/shader.cpp 
     src/engine/mesh.cpp src/engine/window.cpp src/engine/controls.cpp
-    src/chimes/chimePart.cpp src/chimes/rod.cpp src/chimes/holder.cpp src/chimes/wire.cpp src/chimes/chime.cpp)
+    src/chimes/chimePart.cpp src/chimes/rod.cpp src/chimes/holder.cpp src/chimes/wire.cpp src/chimes/chime.cpp
+    src/physics/collision.cpp)
 
 include(FetchContent)
 FetchContent_Declare(glfw GIT_REPOSITORY https://github.com/glfw/glfw.git GIT_TAG 3.4)

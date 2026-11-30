@@ -12,6 +12,7 @@
 #include "engine/controls.hpp"
 #include "chimes/holder.hpp"
 #include "chimes/chime.hpp"
+#include "physics/collision.hpp"
 
 using namespace std;
 using namespace glm;
@@ -66,6 +67,20 @@ int main()
             for (Hangable* h : hangables)
             {
                 h->hangStep(controls.getWind());
+            }
+
+            for (size_t a = 0; a < chimes.size(); a++)
+            {
+                for (size_t b = a + 1; b < chimes.size(); b++)
+                {
+                    vec3 normal;
+                    float depth;
+                    if (intersects(chimes[a].getRod(), chimes[b].getRod(), normal, depth))
+                    {
+                        chimes[a].push(normal * depth * 0.5f);
+                        chimes[b].push(-normal * depth * 0.5f);
+                    }
+                }
             }
 
             mat4 Projection = controls.getProjectionMatrix();

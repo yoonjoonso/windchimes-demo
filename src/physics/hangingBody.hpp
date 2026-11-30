@@ -42,6 +42,7 @@ class HangingBody {
     }
 
     glm::vec3 getPosition(size_t i) const { return _particles[i].position; }
+    void movePoint(size_t i, glm::vec3 offset) { _particles[i].position += offset; }
 
   private:
     void verletIntegration(Wind wind){

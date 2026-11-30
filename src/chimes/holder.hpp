@@ -11,7 +11,8 @@ public:
         : ChimePart(mesh, color, position, length, radius), diskMesh(diskMesh) {}
 
     void draw(const glm::mat4& viewProjection) const override;
-    glm::vec3 getPosition() const override { return position; }
+    glm::vec3 getTop() const override { return position; }
+    glm::vec3 getBottom() const override { return bottomPosition; }
     float getRadius() const override { return radius; }
 
 private:
