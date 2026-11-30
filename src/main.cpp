@@ -49,17 +49,33 @@ int main()
         for (int i = 0; i < 5; i++)
         {
             float angle = radians(72.0f * i);
-            vec3 corner = 0.7f * vec3(cos(angle), 0, sin(angle));
+            vec3 corner = 0.6f * vec3(cos(angle), 0, sin(angle));
             vec3 wireTop = vec3(0, 2.9f, 0) + corner;
+            float wireLength = 1.0f;
 
-            wires.emplace_back(tube, vec3(0.0f), wireTop, 0.8f, 0.02f);
-            rods.emplace_back(tube, vec3(0.6f), wireTop - vec3(0, 0.8f, 0), rodLengths[i], 0.15f);
+            wires.emplace_back(tube, vec3(0.0f), wireTop, wireLength, 0.02f);
+            rods.emplace_back(tube, vec3(0.6f), wireTop - vec3(0, wireLength, 0), rodLengths[i], 0.17f);
+        }
+
+        vector<Hangable*> hangables;
+        for (Rod& r : rods)
+        {
+            hangables.push_back(&r);
+        }
+        for (Wire& w : wires)
+        {
+            hangables.push_back(&w);
         }
 
 
         while (window.isOpen())
         {
             controls.computeMatricesFromInputs();
+            for (Hangable* h : hangables)
+            {
+                h->hangStep(controls.getWindForce());
+            }
+
             mat4 Projection = controls.getProjectionMatrix();
             mat4 View       = controls.getViewMatrix();
 

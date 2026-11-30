@@ -37,6 +37,15 @@ void Controls::computeMatricesFromInputs()
     {
         verticalAngle -= deltaTime * speed;
     }
+    
+    if (glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS)
+    {
+        windForce = -windStrength * vec3(sin(horizontalAngle), 0, cos(horizontalAngle));
+    }
+    else
+    {
+        windForce = vec3(0.0f);
+    }
 
     verticalAngle = clamp(verticalAngle, -1.5f, 1.5f);
 
