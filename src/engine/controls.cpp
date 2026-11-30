@@ -37,17 +37,8 @@ void Controls::computeMatricesFromInputs()
     {
         verticalAngle -= deltaTime * speed;
     }
-    
-    if (glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS)
-    {
-        windForce = -windStrength * vec3(sin(horizontalAngle), 0, cos(horizontalAngle));
-    }
-    else
-    {
-        windForce = vec3(0.0f);
-    }
 
-    verticalAngle = clamp(verticalAngle, -1.5f, 1.5f);
+    verticalAngle = clamp(verticalAngle, -0.35f, 0.8f);
 
     vec3 position(
         distance * cos(verticalAngle) * sin(horizontalAngle),
@@ -65,6 +56,28 @@ void Controls::computeMatricesFromInputs()
         vec3(0, 0, 0),  // and looks at the center
         vec3(0, 1, 0)   // Head is up
     );
+
+    double mouseX, mouseY;
+    glfwGetCursorPos(window, &mouseX, &mouseY);
+    int width, height;
+    glfwGetWindowSize(window, &width, &height);
+
+    vec4 viewport(0, 0, width, height);
+    vec3 nearPoint = unProject(vec3(mouseX, height - mouseY, 0.0f), ViewMatrix, ProjectionMatrix, viewport);
+    vec3 farPoint  = unProject(vec3(mouseX, height - mouseY, 1.0f), ViewMatrix, ProjectionMatrix, viewport);
+
+    wind.position = nearPoint;
+    wind.direction = normalize(farPoint - nearPoint);
+    wind.radius = 1.0f;
+
+    if (glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS)
+    {
+        wind.force = windStrength * wind.direction;
+    }
+    else
+    {
+        wind.force = vec3(0.0f);
+    }
 
     // For the next frame, the "last time" will be "now"
     lastTime = currentTime;

@@ -3,7 +3,6 @@
 #include <iostream>
 #include <vector>
 #include <glad/glad.h>
-#include <GLFW/glfw3.h>
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include "engine/shader.hpp"
@@ -11,9 +10,8 @@
 #include "engine/mesh.hpp"
 #include "engine/window.hpp"
 #include "engine/controls.hpp"
-#include "chimes/rod.hpp"
 #include "chimes/holder.hpp"
-#include "chimes/wire.hpp"
+#include "chimes/chime.hpp"
 
 using namespace std;
 using namespace glm;
@@ -42,8 +40,9 @@ int main()
         Mesh disk(diskVertices, diskNormals, sizeof(diskVertices), ids);
         
         Holder holder(tube, disk, vec3(0.6f), vec3(0, 3, 0), 0.1f, 1.0f);
-        vector<Wire> wires;
-        vector<Rod> rods;
+        vector<Chime> chimes;
+        float wireLength = 1.0f;
+        int wireSegments = 4;
         float rodLengths[5] = { 2.0f, 2.5f, 3.0f, 3.5f, 4.0f };
 
         for (int i = 0; i < 5; i++)
@@ -51,29 +50,22 @@ int main()
             float angle = radians(72.0f * i);
             vec3 corner = 0.6f * vec3(cos(angle), 0, sin(angle));
             vec3 wireTop = vec3(0, 2.9f, 0) + corner;
-            float wireLength = 1.0f;
 
-            wires.emplace_back(tube, vec3(0.0f), wireTop, wireLength, 0.02f);
-            rods.emplace_back(tube, vec3(0.6f), wireTop - vec3(0, wireLength, 0), rodLengths[i], 0.17f);
+            chimes.emplace_back(tube, wireTop, wireLength, wireSegments, rodLengths[i], 0.17f);
         }
 
         vector<Hangable*> hangables;
-        for (Rod& r : rods)
+        for (Chime& c : chimes)
         {
-            hangables.push_back(&r);
+            hangables.push_back(&c);
         }
-        for (Wire& w : wires)
-        {
-            hangables.push_back(&w);
-        }
-
 
         while (window.isOpen())
         {
             controls.computeMatricesFromInputs();
             for (Hangable* h : hangables)
             {
-                h->hangStep(controls.getWindForce());
+                h->hangStep(controls.getWind());
             }
 
             mat4 Projection = controls.getProjectionMatrix();
@@ -88,17 +80,13 @@ int main()
             vec3 lightPos = vec3(10, 6, 10);
             glUniform3f(LightID, lightPos.x, lightPos.y, lightPos.z);
 
-            mat4 planeModel = translate(mat4(1.0f), vec3(0, -2, 0)) * scale(mat4(1.0f),vec3(10.0f));
+            mat4 planeModel = translate(mat4(1.0f), vec3(0, -3, 0)) * scale(mat4(1.0f),vec3(10.0f));
 
             plane.draw(Projection * View * planeModel, planeModel, vec3(0.2f, 0.6f, 0.1f));
             holder.draw(Projection * View);
-            for (const Wire& w : wires)
+            for (const Chime& c : chimes)
             {
-                w.draw(Projection * View);
-            }
-            for (const Rod& r : rods)
-            {
-                r.draw(Projection * View);
+                c.draw(Projection * View);
             }
 
             window.swap();

@@ -2,6 +2,7 @@
 #pragma once
 #include <vector>
 #include <glm/glm.hpp>
+#include "physics/wind.hpp"
 
 constexpr float GRAVITY = -9.81f;             // constant force applied to all particles
 constexpr float TIMESTEP = 0.01f;             // Δt in our equations
@@ -17,45 +18,53 @@ struct Particle {
     bool fixed;
 };
 
+
+
 class HangingBody {
   public:
-    HangingBody(glm::vec3 start, glm::vec3 end, unsigned nParticles) {
-        for (unsigned i = 0; i < nParticles; i++) {
-            // How close are we to the last point?
-            float w = (float)i / (nParticles - 1);
-            glm::vec3 position = w * end + (1 - w) * start;
 
-            Particle p;
-            p.position = position;
-            p.previous = position;
-            p.fixed = i == 0; // We fix only the first point
-
-            _particles.push_back(p);
-        }
-
-        // There is one less segment than there are particles
-        unsigned numberOfSegments = nParticles - 1;
-        float ropeLength = glm::length(end - start);
-
-        _desiredDistance = ropeLength / numberOfSegments;
-    }
-
-    void step(glm::vec3 windForce) {
-        verletIntegration(windForce);
+    void step(Wind wind) {
+        verletIntegration(wind);
         enforceConstraints();
+    }
+    
+    void addPoint(glm::vec3 position)
+    {
+        Particle p;
+        p.position = position;
+        p.previous = position;
+        p.fixed = _particles.empty(); // We fix only the first point
+
+        if (!_particles.empty())
+            _lengths.push_back(glm::length(position - _particles.back().position));
+
+        _particles.push_back(p);
     }
 
     glm::vec3 getPosition(size_t i) const { return _particles[i].position; }
 
   private:
-    void verletIntegration(glm::vec3 windForce){
-        for (Particle &p : _particles){
+    void verletIntegration(Wind wind){
+        std::vector<float> strength(_particles.size(), 0.0f);
+
+        for (size_t i = 1; i < _particles.size(); i++){
+            for (int s = 0; s <= 4; s++){
+                glm::vec3 point = glm::mix(_particles[i-1].position, _particles[i].position, s / 4.0f);
+                float rayDistance = glm::length(glm::cross(point - wind.position, wind.direction));
+                float hit = (rayDistance < wind.radius) ? 1.0f - rayDistance / wind.radius : 0.0f;
+                strength[i-1] = glm::max(strength[i-1], hit);
+                strength[i]   = glm::max(strength[i], hit);
+            }
+        }
+
+        for (size_t i = 0; i < _particles.size(); i++){
+            Particle &p = _particles[i];
             if(p.fixed)
                 continue; // We do not want to move fixed particles
             glm::vec3 copy = p.position;
 
             // Updating particle's position
-            glm::vec3 acceleration = glm::vec3(0.0f, GRAVITY, 0.0f) + windForce;
+            glm::vec3 acceleration = glm::vec3(0.0f, GRAVITY, 0.0f) + wind.force * strength[i];
             p.position = p.position + (p.position - p.previous) * DAMP + acceleration * TIMESTEP * TIMESTEP;
 
             p.previous = copy;
@@ -75,8 +84,7 @@ class HangingBody {
 
                 // Calculating distance between the particles
                 float distance = glm::length(difference);
-                float distanceError = distance - _desiredDistance;
-
+                float distanceError = distance - _lengths[i-1];
 
 
                 // We need to make it a unit vector
@@ -98,9 +106,10 @@ class HangingBody {
         }
     }
 
+
     // We need to store our particles somewhere
     std::vector<Particle> _particles;
 
     // Target distance of a single segment
-    float _desiredDistance;
+    std::vector<float> _lengths;
 };

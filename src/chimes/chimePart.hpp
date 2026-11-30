@@ -2,15 +2,16 @@
 #include <glm/glm.hpp>
 #include "engine/mesh.hpp"
 
-class ChimeObject
+class ChimePart
 {
 public:
-    ChimeObject(const Mesh& mesh, glm::vec3 color, glm::vec3 position, float length, float radius)
+    ChimePart(const Mesh& mesh, glm::vec3 color, glm::vec3 position, float length, float radius)
         : mesh(mesh), color(color), position(position), length(length), radius(radius), 
         bottomPosition(position - glm::vec3(0, length, 0)) {}
-    virtual ~ChimeObject() = default;
+    virtual ~ChimePart() = default;
 
     virtual void draw(const glm::mat4& viewProjection) const;
+    void setEnds(glm::vec3 top, glm::vec3 bottom) { position = top; bottomPosition = bottom; }
 
 protected:
     const Mesh& mesh;

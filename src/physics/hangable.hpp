@@ -1,9 +1,9 @@
 #pragma once
-#include <glm/glm.hpp>
+#include "physics/wind.hpp"
 
 class Hangable
 {
 public:
     virtual ~Hangable() = default;
-    virtual void hangStep(glm::vec3 windForce) = 0;
+    virtual void hangStep(Wind wind) = 0;
 };

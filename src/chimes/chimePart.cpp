@@ -1,9 +1,9 @@
 #define GLM_ENABLE_EXPERIMENTAL
-#include "chimeObject.hpp"
+#include "chimePart.hpp"
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtx/quaternion.hpp>
 
-void ChimeObject::draw(const glm::mat4& viewProjection) const
+void ChimePart::draw(const glm::mat4& viewProjection) const
 {
     glm::vec3 direction = glm::normalize(position - bottomPosition);
     glm::mat4 model = glm::translate(glm::mat4(1.0f), bottomPosition)

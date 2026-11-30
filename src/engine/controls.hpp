@@ -2,6 +2,7 @@
 #pragma once
 #include <GLFW/glfw3.h>
 #include <glm/glm.hpp>
+#include "physics/wind.hpp"
 
 class Controls
 {
@@ -11,7 +12,7 @@ public:
     void computeMatricesFromInputs();
     glm::mat4 getViewMatrix() const { return ViewMatrix; }
     glm::mat4 getProjectionMatrix() const { return ProjectionMatrix; }
-    glm::vec3 getWindForce() const { return windForce; }
+    Wind getWind() const { return wind; }
 
 private:
     GLFWwindow* window;
@@ -30,6 +31,6 @@ private:
 
     double lastTime;
 
-    glm::vec3 windForce = glm::vec3(0.0f);
-    float windStrength = 5.0f;
+    Wind wind;
+    float windStrength = 10.0f;
 };
