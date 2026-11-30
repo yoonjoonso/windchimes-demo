@@ -1,6 +1,6 @@
 #include "chime.hpp"
 
-Chime::Chime(const Mesh& mesh, glm::vec3 top, float wireLength, int wireSegments, float rodLength, float rodRadius)
+Chime::Chime(const Mesh& mesh, glm::vec3 top, float wireLength, int wireSegments, float rodLength, float rodRadius, ma_engine& engine)
     : rod(mesh, glm::vec3(0.6f), top, rodLength, rodRadius)
     {
         float segmentLength = wireLength / wireSegments;
@@ -17,6 +17,12 @@ Chime::Chime(const Mesh& mesh, glm::vec3 top, float wireLength, int wireSegments
         hangingBody.addPoint(joint);
         hangingBody.addPoint(bottom);
         rod.setEnds(joint, bottom);
+
+        for (int i = 0; i < 5; i++)
+        {
+            ma_sound_init_from_file(&engine, AUDIO_DIR "chime.mp3", MA_SOUND_FLAG_DECODE, NULL, NULL, &sounds[i]);
+            ma_sound_set_pitch(&sounds[i], 2.0f / rodLength);
+        }
     }
 
 void Chime::hangStep(Wind wind)
@@ -39,6 +45,21 @@ void Chime::draw(const glm::mat4& viewProjection) const
         w.draw(viewProjection);
     }
     rod.draw(viewProjection);
+}
+
+void Chime::playSound()
+{
+    ma_sound_seek_to_pcm_frame(&sounds[soundIndex], 0);
+    ma_sound_start(&sounds[soundIndex]);
+    soundIndex = (soundIndex + 1) % SOUND_COUNT;
+}
+
+void Chime::uninitSound()
+{
+    for (int i = 0; i < SOUND_COUNT; i++)
+    {
+        ma_sound_uninit(&sounds[i]);
+    }
 }
 
 void Chime::push(glm::vec3 offset)

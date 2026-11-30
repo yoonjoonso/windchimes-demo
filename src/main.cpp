@@ -5,6 +5,7 @@
 #include <glad/glad.h>
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
+#include <miniaudio.h>
 #include "engine/shader.hpp"
 #include "engine/shapes.hpp"
 #include "engine/mesh.hpp"
@@ -25,6 +26,11 @@ int main()
         Window window(1280, 720, "Wind Chimes Demo");
         Controls controls(window.get());
 
+        ma_engine engine;
+        ma_engine_init(NULL, &engine);
+
+        bool wasTouching[5][5] = {};
+
         GLuint programID = LoadShaders(SHADER_DIR "StandardShading.vertexshader",
                                     SHADER_DIR "StandardShading.fragmentshader");
 
@@ -42,6 +48,7 @@ int main()
         
         Holder holder(tube, disk, vec3(0.6f), vec3(0, 3, 0), 0.1f, 1.0f);
         vector<Chime> chimes;
+        chimes.reserve(5);
         float wireLength = 1.0f;
         int wireSegments = 4;
         float rodLengths[5] = { 2.0f, 2.5f, 3.0f, 3.5f, 4.0f };
@@ -52,7 +59,7 @@ int main()
             vec3 corner = 0.6f * vec3(cos(angle), 0, sin(angle));
             vec3 wireTop = vec3(0, 2.9f, 0) + corner;
 
-            chimes.emplace_back(tube, wireTop, wireLength, wireSegments, rodLengths[i], 0.17f);
+            chimes.emplace_back(tube, wireTop, wireLength, wireSegments, rodLengths[i], 0.17f, engine);
         }
 
         vector<Hangable*> hangables;
@@ -75,11 +82,20 @@ int main()
                 {
                     vec3 normal;
                     float depth;
-                    if (intersects(chimes[a].getRod(), chimes[b].getRod(), normal, depth))
+                    bool intersecting = intersects(chimes[a].getRod(), chimes[b].getRod(), normal, depth);
+                    if (intersecting)
                     {
                         chimes[a].push(normal * depth * 0.5f);
                         chimes[b].push(-normal * depth * 0.5f);
+
+                        if(!wasTouching[a][b])
+                        {
+                            chimes[a].playSound();
+                            chimes[b].playSound();
+                        }
                     }
+
+                    wasTouching[a][b] = intersecting;
                 }
             }
 
@@ -107,6 +123,9 @@ int main()
             window.swap();
         }
 
+        for (Chime& c : chimes)
+            c.uninitSound();
+        ma_engine_uninit(&engine);
         glDeleteProgram(programID);
     }
     catch (const std::exception& e)

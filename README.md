@@ -19,7 +19,9 @@ cmake --build build
 - [glad](https://glad.dav1d.de)
 - [GLM](https://github.com/g-truc/glm)
 - [Rope Simulator in C++ (Medium)](https://medium.com/@szewczyk.franciszek02/rope-simulator-in-c-a595a3ef956c)
-- [Wicked Engine: Capsule Collision Detection](https://wickedengine.net/category/devblog/2020/04/26/capsule-collision-detection/index.html)
+- [Capsule Collision Detection (Wicked Engine)](https://wickedengine.net/category/devblog/2020/04/26/capsule-collision-detection/index.html)
+- [Chime sound (Pixabay)](https://pixabay.com/sound-effects/film-special-effects-chime-sound-7143/)
+- [miniaudio](https://github.com/mackron/miniaudio)
 
 ## Acknowledgements
 Claude (Anthropic) was used as a study aid for planning, explanations, and code review.

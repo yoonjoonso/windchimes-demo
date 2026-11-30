@@ -11,8 +11,15 @@ include(FetchContent)
 FetchContent_Declare(glfw GIT_REPOSITORY https://github.com/glfw/glfw.git GIT_TAG 3.4)
 FetchContent_Declare(glm GIT_REPOSITORY https://github.com/g-truc/glm.git GIT_TAG 1.0.1)
 FetchContent_MakeAvailable(glfw glm)
+
 add_library(glad external/glad/src/glad.c)
 target_include_directories(glad PUBLIC external/glad/include)
+
+add_library(miniaudio external/miniaudio/miniaudio.c)
+target_include_directories(miniaudio PUBLIC external/miniaudio)
+
 target_include_directories(windchimes-demo PRIVATE src)
-target_link_libraries(windchimes-demo PRIVATE glfw glad glm)
-target_compile_definitions(windchimes-demo PRIVATE SHADER_DIR="${CMAKE_SOURCE_DIR}/shaders/")
+target_link_libraries(windchimes-demo PRIVATE glfw glad glm miniaudio)
+target_compile_definitions(windchimes-demo PRIVATE 
+    SHADER_DIR="${CMAKE_SOURCE_DIR}/shaders/"
+    AUDIO_DIR="${CMAKE_SOURCE_DIR}/audio/")
