@@ -46,7 +46,7 @@ int main()
         Mesh tube(tubeVertices, tubeNormals, sizeof(tubeVertices), ids);
         Mesh disk(diskVertices, diskNormals, sizeof(diskVertices), ids);
         
-        Holder holder(tube, disk, vec3(0.6f), vec3(0, 3, 0), 0.1f, 1.0f);
+        Holder holder(tube, disk, vec3(0.6f), vec3(0, 3, 0), 0.1f, 1.0f); //color, top, thickness, radius
         vector<Chime> chimes;
         chimes.reserve(5);
         float wireLength = 1.0f;
@@ -56,7 +56,7 @@ int main()
         for (int i = 0; i < 5; i++)
         {
             float angle = radians(72.0f * i);
-            vec3 corner = 0.6f * vec3(cos(angle), 0, sin(angle));
+            vec3 corner = 0.55f * vec3(cos(angle), 0, sin(angle));
             vec3 wireTop = vec3(0, 2.9f, 0) + corner;
 
             chimes.emplace_back(tube, wireTop, wireLength, wireSegments, rodLengths[i], 0.17f, engine);
@@ -111,7 +111,7 @@ int main()
             vec3 lightPos = vec3(10, 6, 10);
             glUniform3f(LightID, lightPos.x, lightPos.y, lightPos.z);
 
-            mat4 planeModel = translate(mat4(1.0f), vec3(0, -3, 0)) * scale(mat4(1.0f),vec3(10.0f));
+            mat4 planeModel = translate(mat4(1.0f), vec3(0, -4, 0)) * scale(mat4(1.0f),vec3(10.0f));
 
             plane.draw(Projection * View * planeModel, planeModel, vec3(0.2f, 0.6f, 0.1f));
             holder.draw(Projection * View);
@@ -125,6 +125,7 @@ int main()
 
         for (Chime& c : chimes)
             c.uninitSound();
+
         ma_engine_uninit(&engine);
         glDeleteProgram(programID);
     }

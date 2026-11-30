@@ -30,7 +30,7 @@ Mesh::~Mesh()
 
 void Mesh::draw(const glm::mat4& mvp, const glm::mat4& model, const glm::vec3& color) const
 {
-    glUniformMatrix4fv(shaderIDs.matrix, 1, GL_FALSE, &mvp[0][0]);
+    glUniformMatrix4fv(shaderIDs.mvp, 1, GL_FALSE, &mvp[0][0]);
     glUniformMatrix4fv(shaderIDs.model, 1, GL_FALSE, &model[0][0]);
     glUniform3f(shaderIDs.color, color.r, color.g, color.b);
     glBindVertexArray(vao);

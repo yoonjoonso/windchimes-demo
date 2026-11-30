@@ -7,7 +7,7 @@
 constexpr float GRAVITY = -9.81f;             // constant force applied to all particles
 constexpr float TIMESTEP = 0.01f;             // Δt in our equations
 constexpr unsigned JAKOBSEN_ITERATIONS = 50; // Number of times we will enforce the distance constraint
-constexpr float DAMP = 0.99f;                // Damping factor to reduce energy over time
+constexpr float DAMP = 0.995f;                // Damping factor to reduce energy over time
 
 
 struct Particle {
@@ -75,7 +75,7 @@ class HangingBody {
     void enforceConstraints(){
         // We perform the enforcement multiple times
         for (unsigned iteration = 0; iteration < JAKOBSEN_ITERATIONS; iteration++){
-            // We iterate over each pair of pa
+            // We iterate over each pair of particles
             for (size_t i = 1; i < _particles.size(); i++) {
                 Particle &p1 = _particles[i-1];
                 Particle &p2 = _particles[i];

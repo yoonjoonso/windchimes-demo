@@ -31,3 +31,4 @@ The rest of the code is my own, apart from a few small edits made with Claude's 
 ## Future Improvements
 - Physics for the holder disk, hanging from its own rope
 - Unit tests (perhaps Google Test)
+- Sound volume based on impact strength

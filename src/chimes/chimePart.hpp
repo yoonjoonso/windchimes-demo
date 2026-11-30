@@ -2,6 +2,7 @@
 #include <glm/glm.hpp>
 #include "engine/mesh.hpp"
 
+// Base part, a 5 edged 'cylinder', usable for all parts of chime
 class ChimePart
 {
 public:

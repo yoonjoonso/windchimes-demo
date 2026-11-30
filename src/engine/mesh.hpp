@@ -4,7 +4,7 @@
 
 struct ShaderIDs
 {
-    GLuint matrix;
+    GLuint mvp;
     GLuint model;
     GLuint color;
 };

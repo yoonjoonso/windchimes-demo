@@ -62,6 +62,7 @@ void Controls::computeMatricesFromInputs()
     int width, height;
     glfwGetWindowSize(window, &width, &height);
 
+    // Create a ray based on mouse position and blow wind based on how far that ray is from each object
     vec4 viewport(0, 0, width, height);
     vec3 nearPoint = unProject(vec3(mouseX, height - mouseY, 0.0f), ViewMatrix, ProjectionMatrix, viewport);
     vec3 farPoint  = unProject(vec3(mouseX, height - mouseY, 1.0f), ViewMatrix, ProjectionMatrix, viewport);
